@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMEcat5 XML to Sahkonumerot.fi JSON Converter</title>
+  <script type="module" crossorigin src="./assets/index-7n7qnnw8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BuUT4KT0.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">S</div>
+      <div>
+        <h1>BMEcat5 to Sahkonumerot.fi Mapper</h1>
+        <p style="font-size: 0.75rem; color: var(--text-secondary);">Convert ETIM catalog data to API-ready payloads</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-sm" id="btn-load-sample">Load Default Sample XML</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <!-- Top Import Panel (Full Width) -->
+    <div class="panel full-width">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+          Import BMEcat5 XML File
+        </h2>
+        <span id="load-status" style="font-size: 0.85rem; color: var(--text-secondary);">No file loaded</span>
+      </div>
+      
+      <div class="dropzone" id="dropzone">
+        <div class="dropzone-icon">📥</div>
+        <p style="font-weight: 600; margin-bottom: 0.25rem;">Drag & drop your BMEcat5 XML file here</p>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">or click to browse your local filesystem</p>
+        <input type="file" id="file-input" class="file-input" accept=".xml">
+      </div>
+
+      <div class="stats-grid" id="stats-container" style="display: none;">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-products">0</div>
+          <div class="stat-label">Products Found</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-classes">0</div>
+          <div class="stat-label">Unique Classes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-features">0</div>
+          <div class="stat-label">Avg Features/Product</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-supplier">N/A</div>
+          <div class="stat-label">Supplier Name</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left Column: Products List & Details -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+          Parsed Products
+        </h2>
+      </div>
+
+      <div class="filters-bar">
+        <input type="text" class="input-text" id="search-input" placeholder="Search by Electrical Number (sähkönumero)...">
+        <select class="input-text" id="class-filter">
+          <option value="">All ETIM Classes</option>
+        </select>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Electrical Number</th>
+              <th>GTIN</th>
+              <th>ETIM Class</th>
+              <th>Features count</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody">
+            <tr>
+              <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                Load an XML file to view products list.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <span id="pagination-info">Showing 0 of 0 products</span>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-sm" id="btn-prev" disabled>Previous</button>
+          <button class="btn btn-sm" id="btn-next" disabled>Next</button>
+        </div>
+      </div>
+
+      <div id="product-detail-section" class="panel" style="margin-top: 1.5rem; display: none;">
+        <div class="panel-header" style="margin-bottom: 1rem; border: none; padding: 0;">
+          <h3 class="panel-title" id="detail-title" style="font-size: 1rem;">Product Details</h3>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-label">Electrical Number</div>
+            <div class="detail-val" id="detail-el-num">-</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">ETIM Class</div>
+            <div class="detail-val" id="detail-class">-</div>
+          </div>
+        </div>
+        <h4 style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem;">
+          Features Data (Payload View)
+        </h4>
+        <div class="table-wrapper" style="max-height: 250px; overflow-y: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature Code</th>
+                <th>Value</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody id="detail-features-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: JSON Output & API Gateway -->
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+      
+      <!-- JSON Exports Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            Generated JSON Payloads
+          </h2>
+        </div>
+
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="tab-classes">ETIM Classes Update</button>
+          <button class="tab-btn" data-tab="tab-values">ETIM Values Update</button>
+        </div>
+
+        <!-- Classes Tab -->
+        <div class="tab-pane active" id="tab-classes">
+          <div class="buttons-row" style="justify-content: flex-start; margin-bottom: 0.75rem;">
+            <button class="btn btn-sm btn-primary" id="btn-download-classes" disabled>Download JSON</button>
+            <button class="btn btn-sm" id="btn-copy-classes" disabled>Copy JSON</button>
+          </div>
+          <div class="code-container">
+            <div class="code-header">
+              <span>POST /v2/product/etim/class</span>
+              <span id="class-size-badge">0 items</span>
+            </div>
+            <pre><code id="code-classes">[]</code></pre>
+          </div>
+        </div>
+
+        <!-- Values Tab -->
+        <div class="tab-pane" id="tab-values">
+          <div class="buttons-row" style="justify-content: flex-start; margin-bottom: 0.75rem;">
+            <button class="btn btn-sm btn-primary" id="btn-download-values" disabled>Download JSON</button>
+            <button class="btn btn-sm" id="btn-copy-values" disabled>Copy JSON</button>
+          </div>
+          <div class="code-container">
+            <div class="code-header">
+              <span>POST /v2/product/etim/values</span>
+              <span id="values-size-badge">0 items</span>
+            </div>
+            <pre><code id="code-values">[]</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Tester Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            Sahkonumerot API Gateway
+          </h2>
+        </div>
+
+        <div id="api-status-msg" class="status-msg"></div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="client-id">Client ID</label>
+            <input type="text" class="input-text" id="client-id" placeholder="OAuth2 Client ID">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="client-secret">Client Secret</label>
+            <input type="password" class="input-text" id="client-secret" placeholder="OAuth2 Client Secret">
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label class="form-label" for="env-selector">Environment</label>
+            <select class="input-text" id="env-selector">
+              <option value="test">Testing (api.sahkonumerot-test.snro.fi)</option>
+              <option value="prod">Production (api.sahkonumerot.fi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="buttons-row" style="justify-content: flex-start; gap: 0.75rem;">
+          <button class="btn btn-primary" id="btn-api-auth" disabled>1. Authenticate</button>
+          <button class="btn" id="btn-api-push" disabled>2. Upload to API</button>
+        </div>
+
+        <!-- API Execution Report Dashboard -->
+        <div id="api-report-container" style="display: none; margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+          <h3 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center;">
+            <span>API Transmission Logs</span>
+            <span id="api-report-summary-badge" class="badge badge-blue">0% Complete</span>
+          </h3>
+          
+          <div class="stats-grid" style="margin-top: 0; margin-bottom: 1rem; grid-template-columns: repeat(3, 1fr);">
+            <div class="stat-card" style="padding: 0.5rem;">
+              <div class="stat-val" id="report-success" style="font-size: 1.25rem; color: var(--success-color);">0</div>
+              <div class="stat-label" style="font-size: 0.65rem;">Success</div>
+            </div>
+            <div class="stat-card" style="padding: 0.5rem;">
+              <div class="stat-val" id="report-errors" style="font-size: 1.25rem; color: var(--error-color);">0</div>
+              <div class="stat-label" style="font-size: 0.65rem;">Errors</div>
+            </div>
+            <div class="stat-card" style="padding: 0.5rem;">
+              <div class="stat-val" id="report-total" style="font-size: 1.25rem; color: var(--accent-color);">0</div>
+              <div class="stat-label" style="font-size: 0.65rem;">Total Requests</div>
+            </div>
+          </div>
+
+          <div class="table-wrapper" style="max-height: 250px; overflow-y: auto;">
+            <table style="font-size: 0.8rem;">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Request Type</th>
+                  <th>Status</th>
+                  <th>API Response / Details</th>
+                </tr>
+              </thead>
+              <tbody id="api-report-tbody">
+                <tr>
+                  <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 1rem;">
+                    Start transmission to populate logs.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
