@@ -4,303 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BMEcat5 XML to Sahkonumerot.fi JSON Converter</title>
-  <script type="module" crossorigin src="./assets/index-7n7qnnw8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BuUT4KT0.css">
-  <style>
-    :root {
-      --color-dark-navy: #1a2332;
-      --color-light-gray: #e8eaef;
-      --color-bright-blue: #0066ff;
-      --color-bright-green: #00cc66;
-      --color-black: #0d0e12;
-      --color-white: #ffffff;
-    }
-
-    body {
-      background-color: var(--color-dark-navy);
-      color: var(--color-light-gray);
-    }
-
-    header {
-      background-color: var(--color-dark-navy);
-      border-bottom: 2px solid var(--color-bright-blue);
-    }
-
-    .logo-icon {
-      background: linear-gradient(135deg, var(--color-bright-blue) 0%, var(--color-bright-green) 100%);
-      color: var(--color-white);
-    }
-
-    .btn-primary {
-      background-color: var(--color-bright-blue);
-      color: var(--color-white);
-      border: none;
-    }
-
-    .btn-primary:hover {
-      background-color: #0052cc;
-    }
-
-    .btn {
-      background-color: transparent;
-      border: 1px solid var(--color-light-gray);
-      color: var(--color-light-gray);
-    }
-
-    .btn:hover {
-      background-color: var(--color-light-gray);
-      color: var(--color-dark-navy);
-    }
-
-    .panel {
-      background-color: #242d3d;
-      border: 1px solid var(--color-bright-blue);
-      border-radius: 8px;
-    }
-
-    .panel-header {
-      border-bottom: 1px solid var(--color-bright-blue);
-      color: var(--color-bright-blue);
-    }
-
-    .stat-card {
-      background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(0, 204, 102, 0.1) 100%);
-      border: 1px solid var(--color-bright-blue);
-      border-radius: 8px;
-    }
-
-    .stat-val {
-      color: var(--color-bright-green);
-      font-weight: 700;
-    }
-
-    .stat-label {
-      color: var(--color-light-gray);
-    }
-
-    .dropzone {
-      background-color: rgba(0, 102, 255, 0.05);
-      border: 2px dashed var(--color-bright-blue);
-      border-radius: 8px;
-    }
-
-    .dropzone:hover {
-      background-color: rgba(0, 102, 255, 0.1);
-      border-color: var(--color-bright-green);
-    }
-
-    .table-wrapper table thead {
-      background-color: rgba(0, 102, 255, 0.15);
-      color: var(--color-bright-blue);
-    }
-
-    .table-wrapper table tbody tr:hover {
-      background-color: rgba(0, 102, 255, 0.05);
-    }
-
-    .code-container {
-      background-color: var(--color-black);
-      border: 1px solid var(--color-bright-blue);
-      border-radius: 6px;
-    }
-
-    .code-header {
-      background-color: rgba(0, 102, 255, 0.1);
-      color: var(--color-bright-blue);
-      border-bottom: 1px solid var(--color-bright-blue);
-    }
-
-    .tab-btn {
-      color: var(--color-light-gray);
-      border-bottom: 2px solid transparent;
-    }
-
-    .tab-btn.active {
-      color: var(--color-bright-green);
-      border-bottom-color: var(--color-bright-green);
-    }
-
-    input, select {
-      background-color: rgba(0, 102, 255, 0.05);
-      border: 1px solid var(--color-bright-blue);
-      color: var(--color-light-gray);
-    }
-
-    input::placeholder {
-      color: rgba(232, 234, 239, 0.5);
-    }
-
-    /* Data Completeness Dashboard Styles */
-    .completeness-dashboard {
-      background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(0, 204, 102, 0.1) 100%);
-      border: 1px solid var(--color-bright-blue);
-      border-radius: 8px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-    }
-
-    .completeness-header {
-      color: var(--color-bright-green);
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .completeness-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      margin-bottom: 2rem;
-    }
-
-    .completeness-item {
-      background-color: rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--color-bright-blue);
-      border-radius: 6px;
-      padding: 1rem;
-    }
-
-    .completeness-label {
-      font-size: 0.85rem;
-      color: var(--color-light-gray);
-      margin-bottom: 0.5rem;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .completeness-percentage {
-      font-weight: 600;
-      color: var(--color-bright-green);
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 24px;
-      background-color: rgba(0, 0, 0, 0.5);
-      border-radius: 4px;
-      overflow: hidden;
-      border: 1px solid var(--color-bright-blue);
-      position: relative;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--color-bright-blue) 0%, var(--color-bright-green) 100%);
-      border-radius: 3px;
-      transition: width 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      color: var(--color-white);
-      font-weight: 600;
-    }
-
-    .progress-text {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--color-white);
-      z-index: 2;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-    }
-
-    .class-distribution {
-      background-color: rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--color-bright-blue);
-      border-radius: 6px;
-      padding: 1rem;
-    }
-
-    .class-distribution-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--color-bright-blue);
-      margin-bottom: 1rem;
-    }
-
-    .class-item {
-      display: flex;
-      align-items: center;
-      margin-bottom: 0.75rem;
-      gap: 0.75rem;
-    }
-
-    .class-name {
-      font-size: 0.85rem;
-      color: var(--color-light-gray);
-      min-width: 150px;
-    }
-
-    .class-bar {
-      flex: 1;
-      height: 20px;
-      background-color: rgba(0, 0, 0, 0.5);
-      border-radius: 3px;
-      overflow: hidden;
-      border: 1px solid var(--color-bright-blue);
-      position: relative;
-    }
-
-    .class-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--color-bright-blue) 0%, var(--color-bright-green) 100%);
-      border-radius: 2px;
-      transition: width 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      color: var(--color-white);
-      font-weight: 600;
-    }
-
-    .class-count {
-      font-size: 0.8rem;
-      color: var(--color-bright-green);
-      font-weight: 600;
-      min-width: 60px;
-      text-align: right;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .badge-blue {
-      background-color: rgba(0, 102, 255, 0.2);
-      color: var(--color-bright-blue);
-      border: 1px solid var(--color-bright-blue);
-    }
-
-    .badge-green {
-      background-color: rgba(0, 204, 102, 0.2);
-      color: var(--color-bright-green);
-      border: 1px solid var(--color-bright-green);
-    }
-
-    .status-msg.success {
-      background-color: rgba(0, 204, 102, 0.1);
-      border: 1px solid var(--color-bright-green);
-      color: var(--color-bright-green);
-    }
-
-    .status-msg.error {
-      background-color: rgba(255, 102, 102, 0.1);
-      border: 1px solid #ff6666;
-      color: #ff6666;
-    }
-  </style>
+  <script type="module" crossorigin src="./assets/index-4PFTxvQo.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DHPGopTW.css">
 </head>
 <body>
 
@@ -323,7 +28,7 @@
     <div class="panel full-width">
       <div class="panel-header">
         <h2 class="panel-title">
-          <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
           Import BMEcat5 XML File
         </h2>
         <span id="load-status" style="font-size: 0.85rem; color: var(--text-secondary);">No file loaded</span>
@@ -354,54 +59,25 @@
           <div class="stat-label">Supplier Name</div>
         </div>
       </div>
-    </div>
 
-    <!-- Data Completeness Dashboard -->
-    <div class="completeness-dashboard" id="completeness-dashboard" style="display: none;">
-      <div class="completeness-header">
-        <span>📊 Data Completeness Analysis</span>
-      </div>
-      
-      <div class="completeness-grid">
-        <!-- ETIM Values Completeness -->
-        <div class="completeness-item">
-          <div class="completeness-label">
-            <span>ETIM Values Population</span>
-            <span class="completeness-percentage" id="etim-populated-pct">0%</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="etim-populated-bar" style="width: 0%;">
-              <span class="progress-text" id="etim-populated-text">0%</span>
-            </div>
-          </div>
-          <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">
-            <span id="etim-populated-count">0</span> / <span id="etim-total-count">0</span> values populated
-          </div>
+      <!-- Data Completeness Visual Chart -->
+      <div class="completeness-widget" id="completeness-container" style="display: none;">
+        <div class="chart-header">
+          <span>ETIM Attributes Population Completeness</span>
+          <span id="completeness-ratio-text" style="color: var(--success-color); font-weight: 700;">0%</span>
         </div>
-
-        <!-- NA/Null Values -->
-        <div class="completeness-item">
-          <div class="completeness-label">
-            <span>NA/Null Values</span>
-            <span class="completeness-percentage" id="etim-null-pct">0%</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="etim-null-bar" style="width: 0%; background: linear-gradient(90deg, #ff6666 0%, #ff9999 100%);">
-              <span class="progress-text" id="etim-null-text">0%</span>
-            </div>
-          </div>
-          <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">
-            <span id="etim-null-count">0</span> / <span id="etim-total-count-2">0</span> values null/missing
-          </div>
+        <div class="chart-progress-bar">
+          <div class="progress-fill-success" id="chart-fill-success" style="width: 0%;"></div>
+          <div class="progress-fill-empty" id="chart-fill-empty" style="width: 100%;"></div>
         </div>
-      </div>
-
-      <!-- Products by ETIM Class -->
-      <div class="class-distribution">
-        <div class="class-distribution-title">📦 Product Distribution by ETIM Class</div>
-        <div id="class-distribution-list" style="max-height: 400px; overflow-y: auto;">
-          <div style="text-align: center; color: var(--text-secondary); font-size: 0.85rem; padding: 1rem;">
-            Load data to view distribution
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background-color: var(--success-color);"></div>
+            <span id="legend-populated-label">Populated: 0</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background-color: rgba(226, 234, 253, 0.25);"></div>
+            <span id="legend-empty-label">Empty/NA: 0</span>
           </div>
         </div>
       </div>
@@ -411,7 +87,7 @@
     <div class="panel">
       <div class="panel-header">
         <h2 class="panel-title">
-          <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
           Parsed Products
         </h2>
       </div>
@@ -490,7 +166,7 @@
       <div class="panel">
         <div class="panel-header">
           <h2 class="panel-title">
-            <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m4-3H8m7-9H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"></path></svg>
+            <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
             Generated JSON Payloads
           </h2>
         </div>
@@ -574,15 +250,15 @@
           
           <div class="stats-grid" style="margin-top: 0; margin-bottom: 1rem; grid-template-columns: repeat(3, 1fr);">
             <div class="stat-card" style="padding: 0.5rem;">
-              <div class="stat-val" id="report-success" style="font-size: 1.25rem; color: var(--color-bright-green);">0</div>
+              <div class="stat-val" id="report-success" style="font-size: 1.25rem; color: var(--success-color);">0</div>
               <div class="stat-label" style="font-size: 0.65rem;">Success</div>
             </div>
             <div class="stat-card" style="padding: 0.5rem;">
-              <div class="stat-val" id="report-errors" style="font-size: 1.25rem; color: #ff6666;">0</div>
+              <div class="stat-val" id="report-errors" style="font-size: 1.25rem; color: var(--error-color);">0</div>
               <div class="stat-label" style="font-size: 0.65rem;">Errors</div>
             </div>
             <div class="stat-card" style="padding: 0.5rem;">
-              <div class="stat-val" id="report-total" style="font-size: 1.25rem; color: var(--color-bright-blue);">0</div>
+              <div class="stat-val" id="report-total" style="font-size: 1.25rem; color: var(--accent-color);">0</div>
               <div class="stat-label" style="font-size: 0.65rem;">Total Requests</div>
             </div>
           </div>
@@ -611,102 +287,6 @@
 
     </div>
   </main>
-
-  <script>
-    // Data Completeness Dashboard Logic
-    const completenessConfig = {
-      dashboard: document.getElementById('completeness-dashboard'),
-      populatedBar: document.getElementById('etim-populated-bar'),
-      populatedPct: document.getElementById('etim-populated-pct'),
-      populatedText: document.getElementById('etim-populated-text'),
-      populatedCount: document.getElementById('etim-populated-count'),
-      totalCount: document.getElementById('etim-total-count'),
-      nullBar: document.getElementById('etim-null-bar'),
-      nullPct: document.getElementById('etim-null-pct'),
-      nullText: document.getElementById('etim-null-text'),
-      nullCount: document.getElementById('etim-null-count'),
-      totalCount2: document.getElementById('etim-total-count-2'),
-      distributionList: document.getElementById('class-distribution-list')
-    };
-
-    function updateCompletenessData(data) {
-      if (!data || data.products.length === 0) {
-        completenessConfig.dashboard.style.display = 'none';
-        return;
-      }
-
-      completenessConfig.dashboard.style.display = 'block';
-
-      // Calculate ETIM values completeness
-      let totalValues = 0;
-      let populatedValues = 0;
-      const classDistribution = {};
-
-      data.products.forEach(product => {
-        const etimClass = product.etim_class || 'Unknown';
-        classDistribution[etimClass] = (classDistribution[etimClass] || 0) + 1;
-
-        if (product.features && Array.isArray(product.features)) {
-          product.features.forEach(feature => {
-            totalValues++;
-            if (feature.value && feature.value.trim() !== '' && feature.value.toLowerCase() !== 'n/a') {
-              populatedValues++;
-            }
-          });
-        }
-      });
-
-      const nullValues = totalValues - populatedValues;
-      const populatedPct = totalValues > 0 ? Math.round((populatedValues / totalValues) * 100) : 0;
-      const nullPct = totalValues > 0 ? Math.round((nullValues / totalValues) * 100) : 0;
-
-      // Update populated values section
-      completenessConfig.populatedBar.style.width = populatedPct + '%';
-      completenessConfig.populatedPct.textContent = populatedPct + '%';
-      completenessConfig.populatedText.textContent = populatedPct + '%';
-      completenessConfig.populatedCount.textContent = populatedValues;
-      completenessConfig.totalCount.textContent = totalValues;
-
-      // Update null values section
-      completenessConfig.nullBar.style.width = nullPct + '%';
-      completenessConfig.nullPct.textContent = nullPct + '%';
-      completenessConfig.nullText.textContent = nullPct + '%';
-      completenessConfig.nullCount.textContent = nullValues;
-      completenessConfig.totalCount2.textContent = totalValues;
-
-      // Update class distribution
-      renderClassDistribution(classDistribution);
-    }
-
-    function renderClassDistribution(distribution) {
-      const totalProducts = Object.values(distribution).reduce((a, b) => a + b, 0);
-      let html = '';
-
-      Object.entries(distribution)
-        .sort((a, b) => b[1] - a[1])
-        .forEach(([className, count]) => {
-          const percentage = totalProducts > 0 ? (count / totalProducts) * 100 : 0;
-          html += `
-            <div class="class-item">
-              <div class="class-name">${className}</div>
-              <div class="class-bar">
-                <div class="class-bar-fill" style="width: ${percentage}%;">
-                  ${Math.round(percentage)}%
-                </div>
-              </div>
-              <div class="class-count">${count}</div>
-            </div>
-          `;
-        });
-
-      completenessConfig.distributionList.innerHTML = html || '<div style="text-align: center; color: var(--text-secondary);">No data available</div>';
-    }
-
-    // Hook into existing data loading logic
-    window.addEventListener('dataLoaded', (event) => {
-      updateCompletenessData(event.detail);
-    });
-  </script>
 
 </body>
 </html>
